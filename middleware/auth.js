@@ -3,35 +3,35 @@ function isAuth(req,res,next){
         return next();
     
     }
-    return res.status(401).json({message: 'Unauthorized to access this route'});
+    return res.status(401).redirect('/login');
 
 }
 
 function isMember(membership_status){
     return (req,res,next) => {
         if(!req.isAuthenticated()){
-            return res.status(401).json({message: 'Unauthorized to access this route'});
+            return res.status(401).redirect('/login');
         
         }
         if(req.user && req.user.membership_status === membership_status) {
             return next();
         
         }
-        return res.status(403).json({message: 'Forbidden to access this route'});
+        return res.status(403).redirect('/');
     
     }
 }
 function isAdmin(role){
     return (req,res,next) => {
         if(!req.isAuthenticated()){
-            return res.status(401).json({message: 'Unauthorized to access this route'});
+            return res.status(401).redirect('/login');
         
         }
         if(req.user && req.user.role === role) {
             return next();
         
         }
-        return res.status(403).json({message: 'Forbidden to access this route'});
+        return res.status(403).redirect('/');
     
     }
 }
